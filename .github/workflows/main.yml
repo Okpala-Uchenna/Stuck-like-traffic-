@@ -1,0 +1,22 @@
+name: My First Workflow
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+env:
+  GREETING: "Hello from GitHub Actions"
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Print greeting
+        run: echo "$GREETING, $GITHUB_ACTOR!"
+
+      - name: Show event info
+        run: echo "Triggered by a ${{ github.event_name }} event on branch ${{ github.ref_name }}"
